@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💛 Un correo para ti by Patica 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(120deg,#fffaf2,#fff0f5,#fefbd8,#fffaf2);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  margin: 0;
+  text-align: center;
+  overflow: hidden;
+  height: 100vh;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+.screen { display: none; width: 90%; max-width: 600px; animation: fadeSlide 0.7s ease forwards; opacity:0; transform:translateY(20px); margin:auto; }
+.active { display: block; }
+@keyframes fadeSlide { from{opacity:0; transform:translateY(25px);} to{opacity:1; transform:translateY(0);} }
+
+.main-img { width: 180px; cursor:pointer; border-radius:12px; position:relative; transition: transform 0.3s ease; }
+.main-img:hover { transform: scale(1.15) rotate(5deg); }
+.main-img.inverted { transform: scaleX(-1); }
+@media(max-width:480px){ .main-img{ width:140px; } }
+
+.card { background: repeating-linear-gradient(white, white 28px, #f4e9d8 29px); padding:25px 35px; border:2px solid #e1d3bd; max-width:900px; text-align:left; box-shadow:0 0 15px rgba(0,0,0,0.1); border-radius:15px; margin:auto; }
+.card h3{ font-family:'Dancing Script', cursive; font-size:2em; margin-bottom:15px; color:#5e4b32; }
+.card p{ font-family:'Dancing Script', cursive; font-size:1.25em; line-height:1.5; color:#5e4b32; margin:8px 0; min-height:1.5em; }
+@media(max-width:480px){ .card{padding:15px 10px;} .card h3{font-size:1.6em;} .card p{font-size:1em; line-height:1.3;} }
+
+.bubble-btn {
+  display:inline-block; padding:12px 22px; margin:12px; font-size:1.1em; font-family:'Poppins',sans-serif; color:#fff;
+  background: linear-gradient(145deg,#ff5e7e,#ff9aa2); border:3px solid #ff2d55; border-radius:25px; cursor:pointer; position:relative; overflow:hidden; transition:0.3s; box-shadow:0 4px #ff2d55;
+}
+.bubble-btn::before{ content:"💖💖💖"; position:absolute; top:-10px; left:-20px; font-size:1em; opacity:0.3; animation:floatBubbles 3s linear infinite; }
+@keyframes floatBubbles { 0%{transform:translate(0,0) rotate(0deg);} 50%{transform:translate(30px,-30px) rotate(20deg);} 100%{transform:translate(0,-60px) rotate(0deg);} }
+.bubble-btn:hover{ transform:scale(1.1); box-shadow:0 6px #ff2d55; }
+
+.heart{ position:absolute; color:#ff4d6d; font-size:24px; animation:floatUp 2s linear infinite; }
+@keyframes floatUp{0%{transform:translateY(0) scale(1); opacity:1;}100%{transform:translateY(-200px) scale(1.5); opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- 1. Soldado haga un squiggly (opciones) -->
+<div class="screen active" id="screen1">
+  <h2>Soldado, haga un squiggly!</h2>
+  <div style="margin-top:20px;">
+    <button class="bubble-btn" onclick="nextScreen('screen2'); playCuack();">Squiggly ✅</button>
+    <button class="bubble-btn" onclick="nextScreen('screen1');">No quiero ❌</button>
+  </div>
+  <img src="img/pato_6.png" class="main-img inverted">
+</div>
+
+<!-- 2. A ver otro -->
+<div class="screen" id="screen2">
+  <h2>A ver otro...</h2>
+  <img src="img/pato_5.png" class="main-img" onclick="nextScreen('screen3'); playCuack();">
+</div>
+
+<!-- 3. Eso sí es un squiggly -->
+<div class="screen" id="screen3">
+  <h2>¡Eso sí es un squiggly!</h2>
+  <img src="img/pato_7.png" class="main-img" onclick="nextScreen('screen4'); playCuack();">
+</div>
+
+<!-- 4. Te ha llegado un correo (tocar 10 veces) -->
+<div class="screen" id="screen4">
+  <h2>Te ha llegado un correo</h2>
+  <p>Toca el patito 10 veces para continuar 🐤</p>
+  <img src="img/pato_1.png" class="main-img" id="patito">
+</div>
+
+<!-- 5. Decisión abrir carta -->
+<div class="screen" id="screen4_decision">
+  <h2>¿Quieres abrirlo?</h2>
+  <div style="margin-top:20px;">
+    <button class="bubble-btn" onclick="nextScreen('screen5')">✅ Sí</button>
+    <button class="bubble-btn" onclick="nextScreen('screen4')">❌ No</button>
+  </div>
+</div>
+
+<!-- 6. Patito travieso -->
+<div class="screen" id="screen5">
+  <h2>Patito travieso</h2>
+  <img src="img/pato_2.png" class="main-img" onclick="nextScreen('screen6'); playCuack();">
+</div>
+
+<!-- 7. Ábrelo -->
+<div class="screen" id="screen6">
+  <h2>¡Ábrelo!</h2>
+  <img src="img/pato_3.png" class="main-img" onclick="nextScreen('screen7'); playCuack();">
+</div>
+
+<!-- 8. Carta abierta -->
+<div class="screen" id="screen7">
+  <h2>Carta abierta</h2>
+  <img src="img/pato_4.png" class="main-img" onclick="nextScreen('screen8a'); playCuack();">
+</div>
+
+<!-- Carta parte 1 -->
+<div class="screen" id="screen8a">
+  <div class="card">
+    <h3>Querido Joaquin (pollito),</h3>
+    <p id="text1"></p>
+    <p id="text2"></p>
+  </div>
+  <div style="text-align:center;">
+    <button class="bubble-btn" onclick="nextScreen('screen8b')">➡️ Siguiente</button>
+    <button class="bubble-btn" onclick="nextScreen('screen4')">🔙 Regresar</button>
+  </div>
+</div>
+
+<!-- Carta parte 2 -->
+<div class="screen" id="screen8b">
+  <div class="card">
+    <h3>Querido Joaquin (pollito),</h3>
+    <p id="text3"></p>
+    <p id="text4"></p>
+  </div>
+  <div style="text-align:center;">
+    <button class="bubble-btn" onclick="nextScreen('screen9')">🎉 Terminar</button>
+  </div>
+</div>
+
+<!-- Pantalla final con QR -->
+<div class="screen" id="screen9">
+  <div class="card">
+    <h3>Querido Joaquin (pollito),</h3>
+    <p>Disfruta nuestra canción 🎵💌</p>
+    <div style="text-align:center; margin-top:25px;">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2Fopen.spotify.com%2Ftrack%2F35LdDKNMwvKftENaj1WIwF%3Fsi%3De42f78031c7045d9&size=150x150" alt="Código QR Spotify">
+    </div>
+  </div>
+</div>
+
+<audio id="cuack-sound" src="https://www.soundjay.com/animal/sounds/duck-1.mp3"></audio>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const textLines=[
+  "Solo quiero desearle un feliz cumpleaños al amor de mi vida. Desde que te conocí, todo en mí cambió. En este mensaje quiero expresarte todo mi amor, porque tú has sido mi mayor regalo.",
+  "Es inimaginable la manera en que he llegado a amarte. En tu día especial quiero recordarte la grandiosa persona que eres: amo tu paciencia, tu sentido del humor, y esa manera tan tuya de ver la vida desde otras perspectivas… desde los ojos más hermosos que alguna vez he visto.",
+  "Duraste 20 añitos en aparecerte en mi vida (tardaste mucho), pero estoy infinitamente agradecida de tenerte. Con todo mi amor, quiero que sepas que deseo verte lograr cada sueño que me has contado, y quiero estar ahí para celebrarlo contigo.",
+  "Con cariño infinito, Angelina💛"
+];
+
+let patitoClicks = 0;
+
+function nextScreen(id){
+  document.querySelector('.screen.active').classList.remove('active');
+  document.getElementById(id).classList.add('active');
+
+  if(['screen2','screen3','screen4','screen5','screen6'].includes(id)) confetti({particleCount:50, spread:50, origin:{y:0.6}});
+  if(id==='screen9'){ 
+    confetti({particleCount:180, spread:70, origin:{y:0.6}}); 
+    spawnHearts(25); 
+    document.body.style.backgroundColor="#fff0f5"; 
+  }
+  if(['screen8a','screen8b'].includes(id)) typeText();
+}
+
+function playCuack(){ 
+  const sound=document.getElementById('cuack-sound'); 
+  sound.currentTime=0; 
+  sound.play(); 
+}
+
+function typeText(){
+  for(let i=0;i<textLines.length;i++){
+    let el=document.getElementById('text'+(i+1));
+    if(!el) continue;
+    el.textContent="";
+    let j=0;
+    let interval=setInterval(()=>{
+      el.textContent+=textLines[i][j];
+      j++;
+      if(j>=textLines[i].length) clearInterval(interval);
+    },25);
+  }
+}
+
+function spawnHearts(count){
+  for(let i=0;i<count;i++){
+    let heart=document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left=Math.random()*90+'vw';
+    heart.style.animationDuration=(2+Math.random()*2)+'s';
+    heart.textContent='💛';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+// Patito inicial te ha llegado un correo
+const patito=document.getElementById('patito');
+patito.addEventListener('click',()=>{
+  patitoClicks++;
+  spawnHearts(3);
+  playCuack();
+  if(patitoClicks>=10) nextScreen('screen4_decision');
+});
+
+// Click sobre cualquier otro patito genera corazones
+document.querySelectorAll('.main-img').forEach(img=>{
+  img.addEventListener('click', e=>spawnHearts(5));
+});
+</script>
+</body>
+</html>
